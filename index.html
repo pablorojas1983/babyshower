@@ -304,7 +304,7 @@ function copyMsg(){
   try{ta.focus();ta.select();ta.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(err){}
   m.textContent=ok?'¡Mensaje copiado! Si WhatsApp no se abrió, pégalo en el chat de +56 9 9487 5342.':'Si WhatsApp no se abrió, mantén presionado el texto, copia y pégalo en el chat de +56 9 9487 5342.';
 }
-each(['n','g','w'],function(i){document.getElementById(i).addEventListener('input',buildLink);document.getElementById(i).addEventListener('change',buildLink)});
+each(['n','a','g','w'],function(i){document.getElementById(i).addEventListener('input',buildLink);document.getElementById(i).addEventListener('change',buildLink)});
 
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwn2-ThnULjh_WI147yfvxtbjWGMNw2_oyOWXY3M_kkCN2AJ-pLTJ1JoivTRQyb6fJ5/exec';
 
