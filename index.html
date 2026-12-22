@@ -273,12 +273,26 @@ document.getElementById('rbtn').addEventListener('click',function(){
   if(r.className&&r.scrollIntoView){r.scrollIntoView()}
 });
 var go=document.getElementById('go'),go2=document.getElementById('go2');
+
 function msg(){
-  var n=document.getElementById('n').value.replace(/^\s+|\s+$/g,'')||'Un invitado';
+  var n=document.getElementById('n').value.trim() || 'Un invitado';
+  var a=document.getElementById('a').value;
   var g=document.getElementById('g').value;
-  var w=document.getElementById('w').value.replace(/^\s+|\s+$/g,'');
-  return '🦋 Confirmación de asistencia 🦋\nBaby Shower de Amelia Paz\n💗 Invitado: '+n+'\n🌸 Personas: '+g+'\n📅 Sábado 9 de enero, 18:30 hrs\n📍 Lorenzo de Médicis 6300, La Florida'+(w?'\n💌 '+w:'')+'\n\nInvitación: '+LINK;
+  var w=document.getElementById('w').value.trim();
+
+  var personas = a === 'No asistirá' ? 0 : g;
+
+  return '🦋 Respuesta de invitación 🦋\n' +
+    'Baby Shower de Amelia Paz\n' +
+    '💗 Invitado: ' + n + '\n' +
+    '💌 Respuesta: ' + a + '\n' +
+    '🌸 Personas: ' + personas + '\n' +
+    '📅 Sábado 9 de enero, 18:30 hrs\n' +
+    '📍 Lorenzo de Médicis 6300, La Florida' +
+    (w ? '\n💌 ' + w : '') +
+    '\n\nInvitación: ' + LINK;
 }
+
 function buildLink(){
   var q=encodeURIComponent(msg());
   go.href='https://wa.me/'+PHONE+'?text='+q;
