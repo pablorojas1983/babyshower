@@ -311,9 +311,10 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwn2-ThnULjh_WI147yfvx
 go.addEventListener('click', function(){
   buildLink();
 
-  var nombre = document.getElementById('n').value.trim() || 'Un invitado';
-  var personas = document.getElementById('g').value;
-  var mensaje = document.getElementById('w').value.trim();
+ var nombre = document.getElementById('n').value.trim() || 'Un invitado';
+var estado = document.getElementById('a').value;
+var personas = estado === 'No asistirá' ? 0 : document.getElementById('g').value;
+var mensaje = document.getElementById('w').value.trim();
 
   fetch(SCRIPT_URL, {
     method: 'POST',
@@ -322,7 +323,7 @@ go.addEventListener('click', function(){
     body: new URLSearchParams({
       nombre: nombre,
       personas: personas,
-      estado: 'Confirmado',
+      estado: estado,
       mensaje: mensaje
     })
   });
