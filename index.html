@@ -133,12 +133,26 @@ body{background:var(--page);font-family:Quicksand,-apple-system,Helvetica,Arial,
     <button class="btn alt" id="cpa" type="button" style="display:block;width:100%;margin-bottom:6px">Copiar dirección</button>
     <button class="btn alt" id="cpe" type="button" style="display:block;width:100%;margin-bottom:6px">Copiar datos del evento</button>
     <p id="amsg" style="font-size:.9rem;margin:0 0 14px">Si no se abre el mapa o el calendario, copia los datos y pégalos en Google Maps o en tu calendario.</p>
-    <div id="rsvp">
-      <label for="n">Tu nombre</label>
-      <input id="n" type="text" autocomplete="name">
-      <label for="g">¿Cuántas personas vienen?</label>
-      <select id="g"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-      <label for="w">Un mensaje para Amelia Paz (opcional)</label>
+     
+<label for="n">Tu nombre</label>
+<input id="n" type="text" autocomplete="name">
+
+<label for="a">¿Podrás acompañarnos?</label>
+<select id="a">
+  <option value="Confirmado">Sí, asistiré</option>
+  <option value="No asistirá">No podré asistir</option>
+</select>
+
+<label for="g">¿Cuántas personas vienen?</label>
+<select id="g">
+  <option>1</option>
+  <option>2</option>
+  <option>3</option>
+  <option>4</option>
+</select>
+
+<label for="w">Un mensaje para Amelia Paz (opcional)</label>
+
       <input id="w" type="text">
       <a class="btn" id="go" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=56994875342">Confirmar asistencia</a>
       <a class="btn alt" id="go2" target="_blank" rel="noopener" href="whatsapp://send?phone=56994875342">¿No abre? Probar otro enlace</a>
