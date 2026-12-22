@@ -277,8 +277,36 @@ function copyMsg(){
   m.textContent=ok?'¡Mensaje copiado! Si WhatsApp no se abrió, pégalo en el chat de +56 9 9487 5342.':'Si WhatsApp no se abrió, mantén presionado el texto, copia y pégalo en el chat de +56 9 9487 5342.';
 }
 each(['n','g','w'],function(i){document.getElementById(i).addEventListener('input',buildLink);document.getElementById(i).addEventListener('change',buildLink)});
-go.addEventListener('click',function(){buildLink();copyMsg()});
-go2.addEventListener('click',function(){buildLink();copyMsg()});
+
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwn2-ThnULjh_WI147yfvxtbjWGMNw2_oyOWXY3M_kkCN2AJ-pLTJ1JoivTRQyb6fJ5/exec';
+
+go.addEventListener('click', function(){
+  buildLink();
+
+  var nombre = document.getElementById('n').value.trim() || 'Un invitado';
+  var personas = document.getElementById('g').value;
+  var mensaje = document.getElementById('w').value.trim();
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    body: new URLSearchParams({
+      nombre: nombre,
+      personas: personas,
+      estado: 'Confirmado',
+      mensaje: mensaje
+    })
+  });
+
+  copyMsg();
+});
+
+go2.addEventListener('click', function(){
+  buildLink();
+  copyMsg();
+});
+
 buildLink();
 })();
 </script>
